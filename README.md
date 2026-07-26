@@ -25,6 +25,27 @@
 - 已安装 `openssl`(绝大多数 VPS 自带;没有就 `apt install openssl` / `yum install openssl`)
 - 一个托管在 Cloudflare 的域名,以及 Cloudflare 邮箱 + Global API Key
 
+## 在 VPS 上运行
+
+以 root 身份,从本仓库拉取脚本并运行:
+
+```bash
+cd /root
+wget -O xui_cf_deployer_tls.py https://raw.githubusercontent.com/yzhiheng05/xui-cf-deployer-tls/main/xui_cf_deployer_tls.py
+python3 xui_cf_deployer_tls.py
+```
+
+没有 `wget` 就用 `curl`:
+
+```bash
+curl -fL -o xui_cf_deployer_tls.py https://raw.githubusercontent.com/yzhiheng05/xui-cf-deployer-tls/main/xui_cf_deployer_tls.py
+python3 xui_cf_deployer_tls.py
+```
+
+运行前建议先备份数据库:`cp /etc/x-ui/x-ui.db /etc/x-ui/x-ui.db.bak`
+
+> 提醒:用 root 运行;给节点用**单独的子域名**(别和面板混);脚本会把整个域名的 CF SSL 模式改成 `full`,灰云直连的记录不受影响,确认该域名下没有别的橙云记录会被误伤即可。
+
 ## 使用方法
 
 ```bash
